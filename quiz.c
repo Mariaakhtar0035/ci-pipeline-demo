@@ -11,39 +11,43 @@
 #include <string.h>
 
 /* 
- * Function Name: checkAnswer
+ * Function Name: check_answer
  * Parameters:
  * - question_num: The index of the question to display (1-based index).
  * - user_answer: The user's answer to the question  
  * - questions: An array containing the questions
- * - answers: An array containeing the answers
+ * - answers: An array containing the answers
  */
-void checkAnswer(int question_num, char *user_answer, const char *questions[], const char *answers[]) {
+void check_answer(int question_num, char *user_answer, const char *questions[], const char *answers[]) {
 
     // Compare answers
     if (strcmp(user_answer, answers[question_num - 1]) == 0) {
             printf("Correct!\n");
         }
     else {
-        printf("Incorrect\n");
+        printf("Sorry, that answer is incorrect! Try again.\n");
     }
 }
 
 /* 
  * Function Name: print_help
- * Description: This function provides usage information, options, and arguments for 
+ * Description: Provides usage information, options, and arguments for 
  * the quiz command-line utility
  */
 void print_help() {
-    printf("Usage: quiz [-#] [<answer>]\n");
+    printf("\nUsage: quiz [-#] [<answer>]\n");
     printf("Quiz command line utility for answering quiz questions.\n\n");
     printf("Options:\n");
-    printf("  -1                       Display question 1 (Linux related).\n");
-    printf("  -2                       Display question 2 (C related).\n");
-    printf("  -3                       Display question 3 (Git related).\n");
-    printf("  --help                   Display this help and exit.\n");
-    printf("\nArguments:\n");
-    printf("  <answer>                Provide an answer to the displayed question.\n");
+    printf("    -1                       Display question 1 (Linux related).\n");
+    printf("    -2                       Display question 2 (C related).\n");
+    printf("    -3                       Display question 3 (Git related).\n");
+    printf("    -[#] <answer>            Provide an answer to a question.\n");        
+    printf("    --help                   Display this help and exit.\n");
+    printf("    \nNote: if answer is more than one word, surround the answer with quotations\n");
+    printf("\nExamples:\n");
+    printf("    quiz -1                  Displays question 1.\n");
+    printf("    quiz -2 \"my answer\"      Feedback indicating whether provided answer to question 2 is correct.\n");
+
     printf("\nWith no options, or when using an invalid option, usage information will be shown.\n");
     
 }
@@ -53,17 +57,17 @@ int main(int argc, char *argv[]) {
     const char *questions[] = { 
         "1. What command is used to make a new directory?",
         "2. What function is used to print text to the console in C?",
-        "3. How do you check the status of your Git repository?"
+        "3. What is the Git command to move changes from the working directory to the staging area?"
     };
 
     const char *answers[] = {
         "mkdir", 
         "printf",
-        "git status"
+        "git add"
     };
 
     // Check if no arguments or more than 2 arguments are provided
-    if (argc == 1 || argc > 2) {
+    if (argc == 1 || argc > 3) {
         printf("Usage: quiz [-#] [<answer>]\n");
         printf("Try 'quiz --help' for more information.");
         EXIT_FAILURE;
@@ -89,7 +93,7 @@ int main(int argc, char *argv[]) {
         // if the user has provided an answer in addition to the question 
         if (argc == 3) {
             char *user_answer = argv[2]; // Get the user's answer
-            checkAnswer(question_num, user_answer, questions, answers);
+            check_answer(question_num, user_answer, questions, answers);
         }
 
         EXIT_SUCCESS;

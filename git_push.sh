@@ -1,3 +1,5 @@
+#!/bin/bash
+
 COMMIT_MESSAGE=$1
 VERSION=$2
 
@@ -26,3 +28,5 @@ else
 fi
 
 echo "Changes pushed."
+
+exit 0
