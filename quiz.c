@@ -13,14 +13,14 @@
 /* 
  * Function Name: check_answer
  * Parameters:
- * - question_num: The index of the question to display (1-based index).
+ * - question_num: The index of the question to display (1-based index)
  * - user_answer: The user's answer to the question  
  * - questions: An array containing the questions
  * - answers: An array containing the answers
  */
 void check_answer(int question_num, char *user_answer, const char *questions[], const char *answers[]) {
 
-    // Compare answers
+    // Compare the user's answer with the actual answer 
     if (strcmp(user_answer, answers[question_num - 1]) == 0) {
             printf("Correct!\n");
         }
@@ -31,7 +31,7 @@ void check_answer(int question_num, char *user_answer, const char *questions[], 
 
 /* 
  * Function Name: print_help
- * Description: Provides usage information, options, and arguments for 
+ * Description: Provides usage information, options, and examples for 
  * the quiz command-line utility
  */
 void print_help() {
