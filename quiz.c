@@ -54,6 +54,7 @@ void print_help() {
 
 int main(int argc, char *argv[]) {
 
+    // Create question and answer bank 
     const char *questions[] = { 
         "1. What command is used to make a new directory?",
         "2. What function is used to print text to the console in C?",
@@ -66,7 +67,7 @@ int main(int argc, char *argv[]) {
         "git add"
     };
 
-    // Check if no arguments or more than 2 arguments are provided
+    // Check if no arguments or more than 2 arguments are provided by the user 
     if (argc == 1 || argc > 3) {
         printf("Usage: quiz [-#] [<answer>]\n");
         printf("Try 'quiz --help' for more information.");
@@ -79,7 +80,7 @@ int main(int argc, char *argv[]) {
         EXIT_SUCCESS;
     }
 
-    // Check if a valid question option is provided 
+    // Check if a valid question option is provided (1-3)
     else if (argv[1][0] == '-' && argv[1][1] >= '1' && argv[1][1] <= '3') {
 
         int question_num = atoi(argv[1] + 1); // Convert question number from string to integer
@@ -98,7 +99,7 @@ int main(int argc, char *argv[]) {
 
         EXIT_SUCCESS;
     }
-    // Handle invalid options
+    // Handle other invalid options (ex. bad flag)
     else {
         printf("Usage: quiz [-#] [<answer>]\n");
         printf("Try 'quiz --help' for more information.");
